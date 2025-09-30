@@ -14,7 +14,7 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v3
 
-      # Step 2: Cache dependencies
+      # Step 2: Cache pip dependencies
       - name: prime-cache-d0aa8ce
         id: prime-cache
         uses: actions/cache@v4
@@ -22,9 +22,14 @@ jobs:
           path: ~/.cache/pip
           key: cache-d0aa8ce
 
-      # Step 3: Display cache hit/miss
+      # Step 3: Show cache status (correct syntax)
       - name: Show cache status
-        run: echo "Cache hit: ${{ steps.prime-cache.outputs.cache-hit }}"
+        run: |
+          if [ "${{ steps.prime-cache.outputs.cache-hit }}" == "true" ]; then
+            echo "Cache was hit!"
+          else
+            echo "Cache was missed!"
+          fi
 
       # Step 4: Install dependencies
       - name: Install dependencies
