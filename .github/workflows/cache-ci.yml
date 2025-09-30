@@ -1,0 +1,33 @@
+name: CI with Cache
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      # Step 1: Checkout repository
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      # Step 2: Cache dependencies
+      - name: prime-cache-d0aa8ce
+        id: prime-cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/pip
+          key: cache-d0aa8ce
+
+      # Step 3: Display cache hit/miss
+      - name: Show cache status
+        run: echo "Cache hit: ${{ steps.prime-cache.outputs.cache-hit }}"
+
+      # Step 4: Install dependencies
+      - name: Install dependencies
+        run: |
+          pip install --upgrade pip
+          pip install numpy
